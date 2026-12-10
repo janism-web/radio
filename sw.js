@@ -1,4 +1,4 @@
-const CACHE_NAME = 'internetradio-m3-flat-v14';
+const CACHE_NAME = 'internetradio-m3-flat-v15';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,7 +25,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigācijai: Network-First stratēģija (vienmēr svaigākā versija, bezsaistē -> kešs)
   if (event.request.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)
@@ -41,7 +40,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Statiskajiem resursiem (ikonām, manifest.json): Cache-First
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).then((res) => {
       if (res && res.status === 200) {

@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "Internetradio & Podkāsti",
   "short_name": "Internetradio",
-  "description": "Moderns Google Material 3 internetradio un latviešu podkāstu atskaņotājs.",
+  "description": "Latvijas un pasaules internetradio stacijas, kā arī latviešu podkāsti vienā modernā atskaņotājā.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

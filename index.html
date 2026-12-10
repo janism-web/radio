@@ -2,15 +2,23 @@
 <html lang="lv" data-theme="dark" data-palette="indigo">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Internetradio & Podkāsti — Material 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Internetradio & Podkāsti</title>
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#121318" id="themeColorMeta" />
-  <meta name="description" content="Moderns Google Material 3 internetradio un latviešu podkāstu atskaņotājs." />
+  <meta name="description" content="Latvijas un pasaules internetradio stacijas, kā arī latviešu podkāsti vienā modernā bezmaksas atskaņotājā." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Internetradio" />
+
+  <!-- Open Graph / Sociālo tīklu priekšskatījums -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="lv_LV" />
+  <meta property="og:title" content="Internetradio & Podkāsti" />
+  <meta property="og:description" content="Klausies Latvijas radiostacijas, pasaules mūzikas straumes un latviešu podkāstus tiešsaistē." />
+  <meta property="og:image" content="./icon-512.png" />
+
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -18,9 +26,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       GOOGLE MATERIAL DESIGN 3 (MATERIAL YOU) TOKEN SYSTEM
-       ========================================================================== */
     :root {
       --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --ease-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
@@ -287,32 +292,45 @@
       background-color: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       transition: background-color 0.25s var(--ease-standard), color 0.25s var(--ease-standard);
+    }
+
+    /* Tastatūras fokusa stils visām vadīklām */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    article:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+    }
+
+    /* iOS Safari programmatiski neatbalsta audio.volume maiņu */
+    .is-ios .volume-control-row {
+      display: none !important;
     }
 
     .app-shell {
       width: 100%;
       max-width: 600px;
       min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--md-sys-color-surface);
       display: flex;
       flex-direction: column;
       position: relative;
-      /* Space for Mini-Player + Bottom M3 Navigation Bar */
-      padding-bottom: 224px;
+      padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* ==========================================================================
-       #1. COMPACT M3 DOCKED SEARCH HEADER (REPLACES BULKY 4-ROW HEADER)
-       ========================================================================== */
+    /* COMPACT DOCKED SEARCH HEADER */
     .compact-header {
       position: sticky;
       top: 0;
       z-index: 30;
       background-color: var(--md-sys-color-surface);
-      padding: 10px 16px 8px;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 8px;
       transition: background-color 0.2s var(--ease-standard);
     }
 
@@ -382,12 +400,8 @@
       color: var(--md-sys-color-on-secondary-container);
     }
 
-    .search-clear-btn {
-      display: none;
-    }
-    .search-clear-btn.visible {
-      display: inline-flex;
-    }
+    .search-clear-btn { display: none; }
+    .search-clear-btn.visible { display: inline-flex; }
 
     .timer-badge {
       position: absolute;
@@ -403,13 +417,9 @@
       display: none;
     }
 
-    .timer-badge.visible {
-      display: block;
-    }
+    .timer-badge.visible { display: block; }
 
-    /* ==========================================================================
-       #5 & #6. MATERIAL YOU PALETTE & BACKUP/EXPORT DRAWER
-       ========================================================================== */
+    /* APPEARANCE & BACKUP DRAWER */
     .palette-bar {
       display: none;
       flex-direction: column;
@@ -421,9 +431,7 @@
       border: 1px solid var(--md-sys-color-outline-variant);
     }
 
-    .palette-bar.open {
-      display: flex;
-    }
+    .palette-bar.open { display: flex; }
 
     .palette-top-row {
       display: flex;
@@ -466,9 +474,7 @@
       border-top: 1px solid var(--md-sys-color-outline-variant);
     }
 
-    /* ==========================================================================
-       M3 FILTER CHIPS
-       ========================================================================== */
+    /* FILTER CHIPS */
     .chips-scroll {
       display: flex;
       gap: 8px;
@@ -476,10 +482,7 @@
       overflow-x: auto;
       scrollbar-width: none;
     }
-
-    .chips-scroll::-webkit-scrollbar {
-      display: none;
-    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
 
     .m3-filter-chip {
       height: 32px;
@@ -506,19 +509,10 @@
       padding-left: 10px;
     }
 
-    .chip-check {
-      display: none;
-      width: 18px;
-      height: 18px;
-    }
+    .chip-check { display: none; width: 18px; height: 18px; }
+    .m3-filter-chip.selected .chip-check { display: inline-flex; }
 
-    .m3-filter-chip.selected .chip-check {
-      display: inline-flex;
-    }
-
-    /* ==========================================================================
-       #2. UNIFIED STATION & PODCAST CARDS WITH SWIPE-TO-DELETE & FAVORITES
-       ========================================================================== */
+    /* STATION & PODCAST CARDS */
     .stations-list {
       padding: 2px 16px;
       display: flex;
@@ -549,9 +543,7 @@
       pointer-events: none;
     }
 
-    .station-swipe-wrap.swiping .swipe-delete-bg {
-      opacity: 1;
-    }
+    .station-swipe-wrap.swiping .swipe-delete-bg { opacity: 1; }
 
     .m3-station-card {
       background-color: var(--md-sys-color-surface-container-low);
@@ -568,13 +560,8 @@
       will-change: transform;
     }
 
-    .m3-station-card:hover {
-      background-color: var(--md-sys-color-surface-container);
-    }
-
-    .m3-station-card.active {
-      background-color: var(--md-sys-color-secondary-container);
-    }
+    .m3-station-card:hover { background-color: var(--md-sys-color-surface-container); }
+    .m3-station-card.active { background-color: var(--md-sys-color-secondary-container); }
 
     .station-avatar {
       width: 52px;
@@ -591,11 +578,7 @@
       overflow: hidden;
     }
 
-    .station-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .station-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .avatar-overlay {
       position: absolute;
@@ -614,11 +597,7 @@
       gap: 3px;
     }
 
-    .station-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .station-title-row { display: flex; align-items: center; gap: 8px; }
 
     .station-name {
       font-size: 16px;
@@ -630,9 +609,7 @@
       text-overflow: ellipsis;
     }
 
-    .m3-station-card.active .station-name {
-      color: var(--md-sys-color-on-secondary-container);
-    }
+    .m3-station-card.active .station-name { color: var(--md-sys-color-on-secondary-container); }
 
     .live-pill {
       font-size: 11px;
@@ -658,11 +635,7 @@
       color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 82%, transparent);
     }
 
-    .card-actions {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
+    .card-actions { display: flex; align-items: center; flex-shrink: 0; }
 
     .fav-btn {
       width: 48px;
@@ -677,13 +650,9 @@
       cursor: pointer;
     }
 
-    .fav-btn.is-fav {
-      color: var(--md-sys-color-primary);
-    }
+    .fav-btn.is-fav { color: var(--md-sys-color-primary); }
 
-    /* ==========================================================================
-       EPISODE ITEM INSIDE PODCAST SHEET
-       ========================================================================== */
+    /* EPISODE ITEM */
     .episode-card {
       background-color: var(--md-sys-color-surface-container);
       border-radius: 16px;
@@ -695,13 +664,8 @@
       transition: background-color 0.15s var(--ease-standard);
     }
 
-    .episode-card:hover {
-      background-color: var(--md-sys-color-surface-container-high);
-    }
-
-    .episode-card.playing {
-      background-color: var(--md-sys-color-secondary-container);
-    }
+    .episode-card:hover { background-color: var(--md-sys-color-surface-container-high); }
+    .episode-card.playing { background-color: var(--md-sys-color-secondary-container); }
 
     .ep-play-circle {
       width: 44px;
@@ -715,10 +679,7 @@
       flex-shrink: 0;
     }
 
-    .ep-meta {
-      flex: 1;
-      min-width: 0;
-    }
+    .ep-meta { flex: 1; min-width: 0; }
 
     .ep-title {
       font-size: 15px;
@@ -731,11 +692,7 @@
       overflow: hidden;
     }
 
-    .ep-date {
-      font-size: 12px;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-top: 4px;
-    }
+    .ep-date { font-size: 12px; color: var(--md-sys-color-on-surface-variant); margin-top: 4px; }
 
     .ep-progress-track {
       height: 4px;
@@ -745,17 +702,12 @@
       overflow: hidden;
     }
 
-    .ep-progress-fill {
-      height: 100%;
-      background-color: var(--md-sys-color-primary);
-    }
+    .ep-progress-fill { height: 100%; background-color: var(--md-sys-color-primary); }
 
-    /* ==========================================================================
-       #3. AUTO-COLLAPSING M3 EXTENDED FAB
-       ========================================================================== */
+    /* EXTENDED FAB */
     .fab-container {
       position: fixed;
-      bottom: 164px;
+      bottom: calc(158px + env(safe-area-inset-bottom, 0px));
       right: max(16px, calc(50vw - 284px));
       z-index: 35;
     }
@@ -781,22 +733,13 @@
       white-space: nowrap;
     }
 
-    .m3-extended-fab.collapsed {
-      padding: 0;
-      width: 56px;
-      gap: 0;
-    }
+    .m3-extended-fab.collapsed { padding: 0; width: 56px; gap: 0; }
+    .m3-extended-fab.collapsed .fab-label { display: none; }
 
-    .m3-extended-fab.collapsed .fab-label {
-      display: none;
-    }
-
-    /* ==========================================================================
-       M3 SNACKBAR
-       ========================================================================== */
+    /* SNACKBAR / ALERT */
     .m3-snackbar {
       position: fixed;
-      bottom: 230px;
+      bottom: calc(224px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       width: calc(100% - 32px);
@@ -818,11 +761,7 @@
       transition: opacity 0.2s var(--ease-standard), transform 0.25s var(--ease-emphasized);
     }
 
-    .m3-snackbar.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
+    .m3-snackbar.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
 
     .snackbar-action {
       border: none;
@@ -836,12 +775,10 @@
       cursor: pointer;
     }
 
-    /* ==========================================================================
-       #3. DOCKED MINI-PLAYER WITH LINEAR PROGRESS INDICATOR + ALBUM ART
-       ========================================================================== */
+    /* MINI-PLAYER */
     .mini-player-wrap {
       position: fixed;
-      bottom: 76px;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 16px);
@@ -875,10 +812,7 @@
       transition: width 0.25s linear;
       display: none;
     }
-
-    .mini-linear-progress.visible {
-      display: block;
-    }
+    .mini-linear-progress.visible { display: block; }
 
     .mini-art {
       width: 46px;
@@ -892,23 +826,10 @@
       flex-shrink: 0;
       overflow: hidden;
     }
+    .mini-art img { width: 100%; height: 100%; object-fit: cover; }
 
-    .mini-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .mini-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .mini-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .mini-meta { flex: 1; min-width: 0; }
+    .mini-title-row { display: flex; align-items: center; gap: 8px; }
 
     .mini-title {
       font-size: 14px;
@@ -928,40 +849,17 @@
       margin-top: 2px;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--md-sys-color-outline);
-    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--md-sys-color-outline); }
+    .status-dot.playing { background-color: var(--md-sys-color-primary); }
 
-    .status-dot.playing {
-      background-color: var(--md-sys-color-primary);
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-
-    .eq-bars span {
-      width: 3px;
-      height: 4px;
-      border-radius: 2px;
-      background-color: var(--md-sys-color-primary);
-    }
-
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars span { width: 3px; height: 4px; border-radius: 2px; background-color: var(--md-sys-color-primary); }
     .eq-bars.animating span:nth-child(1) { animation: eq 0.7s infinite alternate; }
     .eq-bars.animating span:nth-child(2) { animation: eq 0.5s 0.2s infinite alternate; }
     .eq-bars.animating span:nth-child(3) { animation: eq 0.8s 0.1s infinite alternate; }
     .eq-bars.animating span:nth-child(4) { animation: eq 0.6s 0.3s infinite alternate; }
 
-    @keyframes eq {
-      0% { height: 3px; }
-      100% { height: 12px; }
-    }
+    @keyframes eq { 0% { height: 3px; } 100% { height: 12px; } }
 
     .m3-play-morph-btn {
       width: 48px;
@@ -977,14 +875,9 @@
       flex-shrink: 0;
       transition: border-radius 0.3s var(--ease-emphasized);
     }
+    .m3-play-morph-btn.is-playing { border-radius: 24px; }
 
-    .m3-play-morph-btn.is-playing {
-      border-radius: 24px;
-    }
-
-    /* ==========================================================================
-       #1. OFFICIAL M3 BOTTOM NAVIGATION BAR (RADIO / PODKĀSTI)
-       ========================================================================== */
+    /* BOTTOM NAVIGATION BAR */
     .m3-bottom-nav {
       position: fixed;
       bottom: 0;
@@ -992,7 +885,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 600px;
-      height: 70px;
+      height: calc(68px + env(safe-area-inset-bottom, 0px));
       background-color: var(--md-sys-color-surface-container);
       border-top: 1px solid var(--md-sys-color-outline-variant);
       display: flex;
@@ -1029,62 +922,51 @@
       transition: background-color 0.2s var(--ease-standard), color 0.2s var(--ease-standard);
     }
 
-    .m3-nav-item.active {
-      color: var(--md-sys-color-on-surface);
-      font-weight: 700;
-    }
-
+    .m3-nav-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
     .m3-nav-item.active .m3-nav-pill {
       background-color: var(--md-sys-color-secondary-container);
       color: var(--md-sys-color-on-secondary-container);
     }
 
-    /* ==========================================================================
-       M3 MODAL BOTTOM SHEETS (WITH SWIPE-TO-DISMISS)
-       ========================================================================== */
-    .sheet-scrim {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.55);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s var(--ease-standard);
-    }
-
-    .sheet-scrim.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .m3-bottom-sheet {
+    /* NATIVE <dialog> BOTTOM SHEETS */
+    dialog.m3-dialog-sheet {
       position: fixed;
       left: 50%;
       bottom: 0;
+      top: auto;
+      margin: 0;
       transform: translateX(-50%) translateY(100%);
       width: 100%;
       max-width: 600px;
       max-height: 90dvh;
+      border: none;
       background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
       border-radius: 28px 28px 0 0;
-      z-index: 70;
+      padding: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: transform 0.32s var(--ease-emphasized);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s var(--ease-emphasized), opacity 0.2s var(--ease-standard);
       will-change: transform;
     }
 
-    .m3-bottom-sheet.open {
+    dialog.m3-dialog-sheet[open] {
       transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .m3-bottom-sheet.dragging {
-      transition: none !important;
+    dialog.m3-dialog-sheet.dragging { transition: none !important; }
+    dialog.m3-dialog-sheet::backdrop {
+      background-color: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(2px);
     }
 
     .sheet-drag-handle-area {
-      padding: 14px 0 10px;
+      padding: 14px 0 8px;
       display: flex;
       justify-content: center;
       cursor: grab;
@@ -1099,18 +981,21 @@
     }
 
     .sheet-body {
-      padding: 4px 24px 28px;
+      padding: 4px 24px calc(24px + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .np-header-bar {
+    .sheet-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
+
+    .np-header-bar { display: flex; align-items: center; justify-content: space-between; }
 
     .np-artwork {
       width: 164px;
@@ -1124,28 +1009,11 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       overflow: hidden;
     }
+    .np-artwork img { width: 100%; height: 100%; object-fit: cover; }
 
-    .np-artwork img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .np-details {
-      text-align: center;
-    }
-
-    .np-title {
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--md-sys-color-on-surface);
-      margin-bottom: 4px;
-    }
-
-    .np-desc {
-      font-size: 13px;
-      color: var(--md-sys-color-on-surface-variant);
-    }
+    .np-details { text-align: center; }
+    .np-title { font-size: 20px; font-weight: 500; color: var(--md-sys-color-on-surface); margin-bottom: 4px; }
+    .np-desc { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
 
     .np-show-notes {
       font-size: 13px;
@@ -1158,21 +1026,10 @@
       overflow-y: auto;
       display: none;
     }
+    .np-show-notes.visible { display: block; }
 
-    .np-show-notes.visible {
-      display: block;
-    }
-
-    /* Podcast Seek Bar inside Now Playing */
-    .podcast-seek-box {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .podcast-seek-box.visible {
-      display: flex;
-    }
+    .podcast-seek-box { display: none; flex-direction: column; gap: 6px; }
+    .podcast-seek-box.visible { display: flex; }
 
     .seek-times {
       display: flex;
@@ -1181,12 +1038,7 @@
       color: var(--md-sys-color-on-surface-variant);
     }
 
-    .np-transport {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
+    .np-transport { display: flex; align-items: center; justify-content: center; gap: 20px; }
 
     .m3-skip-btn {
       width: 56px;
@@ -1214,10 +1066,7 @@
       cursor: pointer;
       transition: border-radius 0.3s var(--ease-emphasized);
     }
-
-    .m3-play-large.is-playing {
-      border-radius: 37px;
-    }
+    .m3-play-large.is-playing { border-radius: 37px; }
 
     .m3-slider-row {
       display: flex;
@@ -1228,12 +1077,7 @@
       border-radius: 16px;
     }
 
-    .m3-slider {
-      flex: 1;
-      accent-color: var(--md-sys-color-primary);
-      height: 6px;
-      cursor: pointer;
-    }
+    .m3-slider { flex: 1; accent-color: var(--md-sys-color-primary); height: 6px; cursor: pointer; }
 
     .m3-segmented-row {
       display: flex;
@@ -1259,17 +1103,10 @@
       color: var(--md-sys-color-on-secondary-container);
     }
 
-    .m3-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .m3-field { display: flex; flex-direction: column; gap: 6px; }
+    .m3-field label, .m3-field legend { font-size: 12px; font-weight: 500; color: var(--md-sys-color-on-surface-variant); }
 
-    .m3-field label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--md-sys-color-on-surface-variant);
-    }
+    fieldset.m3-field { border: none; padding: 0; }
 
     .m3-input, .m3-select {
       height: 48px;
@@ -1316,17 +1153,9 @@
       justify-content: center;
       gap: 6px;
     }
+    .m3-tonal-btn:disabled { opacity: 0.55; cursor: default; }
 
-    .m3-tonal-btn:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .timer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     .online-result-item {
       background-color: var(--md-sys-color-surface-container);
@@ -1370,11 +1199,7 @@
       text-transform: uppercase;
     }
 
-    .grad-picker-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .grad-picker-row { display: flex; gap: 10px; align-items: center; }
 
     .grad-choice {
       width: 34px;
@@ -1384,10 +1209,7 @@
       cursor: pointer;
     }
 
-    .grad-choice.selected {
-      border-color: var(--md-sys-color-on-surface);
-      transform: scale(1.08);
-    }
+    .grad-choice.selected { border-color: var(--md-sys-color-on-surface); transform: scale(1.08); }
 
     .grad-red { background: linear-gradient(135deg, #D32F2F, #8E0000); }
     .grad-amber { background: linear-gradient(135deg, #F57C00, #E65100); }
@@ -1404,11 +1226,26 @@
       color: var(--md-sys-color-on-surface-variant);
       font-size: 14px;
     }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- #1. COMPACT M3 DOCKED SEARCH HEADER -->
+    <h1 class="sr-only">Internetradio un Podkāsti</h1>
+
+    <!-- COMPACT DOCKED SEARCH HEADER -->
     <header class="compact-header" id="topAppBar">
       <div class="m3-docked-search">
         <div class="brand-dot-btn" aria-hidden="true">
@@ -1417,23 +1254,23 @@
             <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path>
           </svg>
         </div>
-        <input type="search" id="searchInput" class="m3-search-input" placeholder="Meklēt staciju vai žanru..." autocomplete="off" />
-        <button class="m3-icon-btn search-clear-btn" id="searchClearBtn" aria-label="Notīrīt">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <input type="search" id="searchInput" class="m3-search-input" placeholder="Meklēt staciju vai žanru..." aria-label="Meklēt staciju vai žanru" autocomplete="off" />
+        <button type="button" class="m3-icon-btn search-clear-btn" id="searchClearBtn" aria-label="Notīrīt meklēšanu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
 
-        <button class="m3-icon-btn" id="installAppBtn" title="Instalēt aplikāciju" aria-label="Instalēt aplikāciju" style="display:none;color:var(--md-sys-color-primary);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button type="button" class="m3-icon-btn" id="installAppBtn" title="Instalēt lietotni" aria-label="Instalēt lietotni" style="display:none;color:var(--md-sys-color-primary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
         </button>
 
-        <button class="m3-icon-btn" id="refreshBtn" title="Atjaunot" aria-label="Atjaunot">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="m3-icon-btn" id="refreshBtn" title="Atjaunot" aria-label="Atjaunot sarakstu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
             <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
@@ -1441,15 +1278,15 @@
           </svg>
         </button>
 
-        <button class="m3-icon-btn" id="timerOpenBtn" title="Miega taimeris" aria-label="Miega taimeris">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="m3-icon-btn" id="timerOpenBtn" title="Miega taimeris" aria-label="Miega taimeris">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
           <span class="timer-badge" id="timerBadge"></span>
         </button>
 
-        <button class="m3-icon-btn" id="paletteToggleBtn" title="Material You krāsas un dublējums" aria-label="Material You krāsas">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="m3-icon-btn" id="paletteToggleBtn" title="Izskats un rezerves kopija" aria-label="Izskats un rezerves kopija" aria-expanded="false" aria-controls="paletteBar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
             <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
             <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
@@ -1460,16 +1297,16 @@
       </div>
     </header>
 
-    <!-- #5 & #6. DYNAMIC COLOR PALETTE, THEME ICON & JSON BACKUP DRAWER -->
+    <!-- APPEARANCE & JSON BACKUP DRAWER -->
     <div class="palette-bar" id="paletteBar">
       <div class="palette-top-row">
-        <span class="palette-label">Material You</span>
+        <span class="palette-label">Krāsu tēma</span>
         <div class="swatches">
-          <button class="swatch-btn selected" data-pal="indigo" style="background:#7986CB;" aria-label="Indigo"></button>
-          <button class="swatch-btn" data-pal="emerald" style="background:#4DB6AC;" aria-label="Smaragds"></button>
-          <button class="swatch-btn" data-pal="coral" style="background:#E57373;" aria-label="Koraļļi"></button>
-          <button class="swatch-btn" data-pal="amber" style="background:#FFB74D;" aria-label="Dzintars"></button>
-          <button class="m3-tonal-btn" id="themeModeBtn" style="height:34px;padding:0 12px;"></button>
+          <button type="button" class="swatch-btn selected" data-pal="indigo" style="background:#7986CB;" aria-label="Indigo krāsu tēma"></button>
+          <button type="button" class="swatch-btn" data-pal="emerald" style="background:#4DB6AC;" aria-label="Smaragda krāsu tēma"></button>
+          <button type="button" class="swatch-btn" data-pal="coral" style="background:#E57373;" aria-label="Koraļļu krāsu tēma"></button>
+          <button type="button" class="swatch-btn" data-pal="amber" style="background:#FFB74D;" aria-label="Dzintara krāsu tēma"></button>
+          <button type="button" class="m3-tonal-btn" id="themeModeBtn" style="height:34px;padding:0 12px;"></button>
         </div>
       </div>
       <div class="backup-row">
@@ -1477,37 +1314,37 @@
         <div style="display:flex;gap:8px;">
           <button type="button" class="m3-tonal-btn" id="exportDataBtn" style="height:32px;font-size:12px;">Eksportēt JSON</button>
           <button type="button" class="m3-tonal-btn" id="importDataBtn" style="height:32px;font-size:12px;">Importēt</button>
-          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
         </div>
       </div>
     </div>
 
-    <!-- M3 FILTER CHIPS (RADIO MODE) -->
+    <!-- FILTER CHIPS (RADIO MODE) -->
     <nav class="chips-scroll" id="categoryChips" aria-label="Kategorijas"></nav>
 
-    <!-- MAIN LIST (STATIONS OR LATVIAN PODCASTS) -->
-    <main class="stations-list" id="mainList"></main>
+    <!-- MAIN LIST -->
+    <main class="stations-list" id="mainList" aria-live="polite"></main>
 
-    <!-- #3. AUTO-COLLAPSING M3 EXTENDED FAB -->
+    <!-- AUTO-COLLAPSING EXTENDED FAB -->
     <div class="fab-container">
-      <button class="m3-extended-fab" id="addFab">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <button type="button" class="m3-extended-fab" id="addFab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M12 5v14M5 12h14"></path>
         </svg>
         <span class="fab-label" id="fabLabelText">Pievienot staciju</span>
       </button>
     </div>
 
-    <!-- M3 SNACKBAR -->
-    <div class="m3-snackbar" id="m3Snackbar" role="status" aria-live="polite">
+    <!-- SNACKBAR / ALERT -->
+    <div class="m3-snackbar" id="m3Snackbar" role="alert" aria-live="assertive">
       <span id="snackbarText">Ziņojums</span>
-      <button class="snackbar-action" id="snackbarRetryBtn">Mēģināt vēlreiz</button>
+      <button type="button" class="snackbar-action" id="snackbarRetryBtn">Mēģināt vēlreiz</button>
     </div>
 
-    <!-- #3. FLOATING M3 MINI-PLAYER WITH PROGRESS BAR & ARTWORK -->
+    <!-- FLOATING MINI-PLAYER -->
     <div class="mini-player-wrap">
-      <div class="m3-mini-player" id="miniPlayer">
-        <div class="mini-art grad-indigo" id="miniArt">
+      <div class="m3-mini-player" id="miniPlayer" role="button" tabindex="0" aria-label="Atvērt pilno atskaņotāju">
+        <div class="mini-art grad-indigo" id="miniArt" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
@@ -1517,28 +1354,28 @@
         <div class="mini-meta">
           <div class="mini-title-row">
             <span class="mini-title" id="miniTitle">Izvēlieties radiostaciju vai podkāstu</span>
-            <div class="eq-bars" id="miniEq">
+            <div class="eq-bars" id="miniEq" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </div>
           </div>
           <div class="mini-status">
-            <span class="status-dot" id="miniStatusDot"></span>
+            <span class="status-dot" id="miniStatusDot" aria-hidden="true"></span>
             <span id="miniStatusText">Gatavs atskaņošanai</span>
           </div>
         </div>
-        <button class="m3-play-morph-btn" id="miniPlayBtn" aria-label="Atskaņot vai pauzēt">
-          <svg id="miniPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <button type="button" class="m3-play-morph-btn" id="miniPlayBtn" aria-label="Atskaņot vai pauzēt">
+          <svg id="miniPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="6 4 20 12 6 20 6 4"></polygon>
           </svg>
         </button>
-        <div class="mini-linear-progress" id="miniLinearProgress"></div>
+        <div class="mini-linear-progress" id="miniLinearProgress" aria-hidden="true"></div>
       </div>
     </div>
 
-    <!-- #1. OFFICIAL M3 BOTTOM NAVIGATION BAR -->
-    <nav class="m3-bottom-nav" aria-label="Galvenā navigācija">
-      <button class="m3-nav-item active" id="modeRadioBtn" aria-selected="true">
-        <span class="m3-nav-pill">
+    <!-- BOTTOM NAVIGATION BAR (SEMANTIC TABLIST) -->
+    <nav class="m3-bottom-nav" aria-label="Galvenā navigācija" role="tablist">
+      <button type="button" role="tab" class="m3-nav-item active" id="modeRadioBtn" aria-selected="true" tabindex="0">
+        <span class="m3-nav-pill" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="2"></circle>
             <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
@@ -1546,8 +1383,8 @@
         </span>
         <span>Radio</span>
       </button>
-      <button class="m3-nav-item" id="modePodcastsBtn" aria-selected="false">
-        <span class="m3-nav-pill">
+      <button type="button" role="tab" class="m3-nav-item" id="modePodcastsBtn" aria-selected="false" tabindex="-1">
+        <span class="m3-nav-pill" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -1559,56 +1396,57 @@
     </nav>
   </div>
 
-  <!-- MODAL SCRIM -->
-  <div class="sheet-scrim" id="sheetScrim"></div>
-
-  <!-- PODCAST EPISODES BOTTOM SHEET -->
-  <section class="m3-bottom-sheet" id="episodesSheet" aria-label="Podkāsta epizodes">
+  <!-- NATIVE <dialog>: PODCAST EPISODES -->
+  <dialog class="m3-dialog-sheet" id="episodesSheet" aria-labelledby="epSheetTitle">
     <div class="sheet-drag-handle-area" data-close-sheet>
       <div class="sheet-drag-handle"></div>
     </div>
     <div class="sheet-body">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div class="sheet-title-row">
         <div style="min-width:0;">
           <h2 id="epSheetTitle" style="font-size:20px;font-weight:500;">Podkāsts</h2>
           <p id="epSheetDesc" style="font-size:13px;color:var(--md-sys-color-on-surface-variant);margin-top:2px;"></p>
         </div>
-        <button class="m3-icon-btn" id="epSheetRefreshBtn" title="Atjaunot epizodes">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-        </button>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button type="button" class="m3-icon-btn" id="epSheetRefreshBtn" title="Atjaunot epizodes" aria-label="Atjaunot epizodes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+          <button type="button" class="m3-icon-btn" data-close-sheet aria-label="Aizvērt epizožu sarakstu">✕</button>
+        </div>
       </div>
       <div id="episodesListContainer" style="display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow-y:auto;"></div>
     </div>
-  </section>
+  </dialog>
 
-  <!-- #4. NOW PLAYING BOTTOM SHEET (WITH ALBUM ART, SHOW NOTES, EPISODES BUTTON & SVG ICONS) -->
-  <section class="m3-bottom-sheet" id="nowPlayingSheet" aria-label="Tagad skan">
+  <!-- NATIVE <dialog>: NOW PLAYING -->
+  <dialog class="m3-dialog-sheet" id="nowPlayingSheet" aria-labelledby="npTitle">
     <div class="sheet-drag-handle-area" data-close-sheet>
       <div class="sheet-drag-handle"></div>
     </div>
     <div class="sheet-body">
       <div class="np-header-bar">
-        <button class="m3-icon-btn" id="npFavBtn" title="Favorīts">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="m3-icon-btn" id="npFavBtn" title="Favorīts" aria-label="Pievienot vai noņemt no favorītiem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
           </svg>
         </button>
         <span id="npModeLabel" style="font-size:12px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant);">Tagad skan</span>
         <div style="display:flex;align-items:center;gap:4px;">
-          <button class="m3-tonal-btn" id="npEpisodesBtn" style="display:none;height:34px;padding:0 12px;">Epizodes</button>
-          <button class="m3-tonal-btn" id="npSpeedBtn" style="display:none;height:34px;padding:0 12px;">1.0x</button>
-          <button class="m3-icon-btn" id="npTimerShortcut" title="Miega taimeris">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button type="button" class="m3-tonal-btn" id="npEpisodesBtn" style="display:none;height:34px;padding:0 12px;">Epizodes</button>
+          <button type="button" class="m3-tonal-btn" id="npSpeedBtn" style="display:none;height:34px;padding:0 12px;" aria-label="Atskaņošanas ātrums">1.0x</button>
+          <button type="button" class="m3-icon-btn" id="npTimerShortcut" title="Miega taimeris" aria-label="Miega taimeris">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
+          <button type="button" class="m3-icon-btn" data-close-sheet aria-label="Aizvērt atskaņotāju">✕</button>
         </div>
       </div>
 
-      <div class="np-artwork grad-indigo" id="npArtwork">
+      <div class="np-artwork grad-indigo" id="npArtwork" aria-hidden="true">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <circle cx="12" cy="12" r="2"></circle>
           <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path>
@@ -1616,94 +1454,98 @@
       </div>
 
       <div class="np-details">
-        <div class="np-title" id="npTitle">Izvēlieties staciju</div>
+        <h2 class="np-title" id="npTitle">Izvēlieties staciju</h2>
         <div class="np-desc" id="npDesc">Pieskarieties sarakstā</div>
       </div>
 
-      <!-- PODCAST SHOW NOTES (EPISODE DESCRIPTION) -->
       <div class="np-show-notes" id="npShowNotes"></div>
 
-      <!-- PODCAST TIMELINE SCRUBBER -->
       <div class="podcast-seek-box" id="podcastSeekBox">
-        <input type="range" id="seekSlider" class="m3-slider" min="0" max="100" value="0" />
+        <input type="range" id="seekSlider" class="m3-slider" min="0" max="100" value="0" aria-label="Epizodes pozīcija" />
         <div class="seek-times">
           <span id="seekCurrentTime">0:00</span>
           <span id="seekTotalTime">0:00</span>
         </div>
       </div>
 
-      <!-- #2. PURE MATERIAL 3 VECTOR SVG TRANSPORT ICONS -->
       <div class="np-transport">
-        <button class="m3-skip-btn" id="npPrevBtn" title="Iepriekšējā / -15s" aria-label="Iepriekšējā vai atpakaļ 15s">
-          <span id="npPrevIcon"></span>
+        <button type="button" class="m3-skip-btn" id="npPrevBtn" title="Iepriekšējā / -15s" aria-label="Iepriekšējā vai atpakaļ 15 sekundes">
+          <span id="npPrevIcon" aria-hidden="true"></span>
         </button>
 
-        <button class="m3-play-large" id="npPlayBtn" aria-label="Atskaņot vai pauzēt">
-          <svg id="npPlayIcon" width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+        <button type="button" class="m3-play-large" id="npPlayBtn" aria-label="Atskaņot vai pauzēt">
+          <svg id="npPlayIcon" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="6 4 20 12 6 20 6 4"></polygon>
           </svg>
         </button>
 
-        <button class="m3-skip-btn" id="npNextBtn" title="Nākamā / +30s" aria-label="Nākamā vai uz priekšu 30s">
-          <span id="npNextIcon"></span>
+        <button type="button" class="m3-skip-btn" id="npNextBtn" title="Nākamā / +30s" aria-label="Nākamā vai uz priekšu 30 sekundes">
+          <span id="npNextIcon" aria-hidden="true"></span>
         </button>
       </div>
 
-      <div class="m3-slider-row">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="m3-slider-row volume-control-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         </svg>
-        <input type="range" id="volumeSlider" class="m3-slider" min="0" max="1" step="0.02" value="0.85" />
+        <input type="range" id="volumeSlider" class="m3-slider" min="0" max="1" step="0.02" value="0.85" aria-label="Skaļums" />
         <span id="volumePct" style="font-size:13px;font-weight:500;min-width:36px;text-align:right;">85%</span>
       </div>
     </div>
-  </section>
+  </dialog>
 
-  <!-- SLEEP TIMER BOTTOM SHEET -->
-  <section class="m3-bottom-sheet" id="timerSheet">
+  <!-- NATIVE <dialog>: SLEEP TIMER -->
+  <dialog class="m3-dialog-sheet" id="timerSheet" aria-labelledby="timerSheetTitle">
     <div class="sheet-drag-handle-area" data-close-sheet>
       <div class="sheet-drag-handle"></div>
     </div>
     <div class="sheet-body">
-      <h2 style="font-size:20px;font-weight:500;">Miega taimeris</h2>
+      <div class="sheet-title-row">
+        <h2 id="timerSheetTitle" style="font-size:20px;font-weight:500;">Miega taimeris</h2>
+        <button type="button" class="m3-icon-btn" data-close-sheet aria-label="Aizvērt miega taimeri">✕</button>
+      </div>
       <p id="timerStatusDesc" style="font-size:14px;color:var(--md-sys-color-on-surface-variant);">
         Izvēlieties laiku, pēc kura atskaņošana automātiski apstāsies.
       </p>
       <div class="timer-grid">
-        <button class="m3-tonal-btn" data-mins="15">15 min</button>
-        <button class="m3-tonal-btn" data-mins="30">30 min</button>
-        <button class="m3-tonal-btn" data-mins="45">45 min</button>
-        <button class="m3-tonal-btn" data-mins="60">60 min</button>
-        <button class="m3-tonal-btn" data-mins="90">90 min</button>
-        <button class="m3-tonal-btn" data-mins="0" style="background:var(--md-sys-color-surface-container-highest);">Izslēgt</button>
+        <button type="button" class="m3-tonal-btn" data-mins="15">15 min</button>
+        <button type="button" class="m3-tonal-btn" data-mins="30">30 min</button>
+        <button type="button" class="m3-tonal-btn" data-mins="45">45 min</button>
+        <button type="button" class="m3-tonal-btn" data-mins="60">60 min</button>
+        <button type="button" class="m3-tonal-btn" data-mins="90">90 min</button>
+        <button type="button" class="m3-tonal-btn" data-mins="0" style="background:var(--md-sys-color-surface-container-highest);">Izslēgt</button>
       </div>
     </div>
-  </section>
+  </dialog>
 
-  <!-- ADD STATION / PODCAST BOTTOM SHEET -->
-  <section class="m3-bottom-sheet" id="addSheet">
+  <!-- NATIVE <dialog>: ADD STATION / PODCAST -->
+  <dialog class="m3-dialog-sheet" id="addSheet" aria-labelledby="addSheetTitle">
     <div class="sheet-drag-handle-area" data-close-sheet>
       <div class="sheet-drag-handle"></div>
     </div>
     <div class="sheet-body">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="sheet-title-row">
         <h2 id="addSheetTitle" style="font-size:20px;font-weight:500;">Pievienot staciju</h2>
-        <span id="previewStatusTag" style="font-size:12px;font-weight:500;color:var(--md-sys-color-primary);display:none;">Skan priekšskatījums...</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="previewStatusTag" style="font-size:12px;font-weight:500;color:var(--md-sys-color-primary);display:none;">Skan priekšskatījums...</span>
+          <button type="button" class="m3-icon-btn" data-close-sheet aria-label="Aizvērt pievienošanas logu">✕</button>
+        </div>
       </div>
-      <div class="m3-segmented-row">
-        <button class="m3-seg-btn active" id="tabOnlineBtn">Meklēt katalogā</button>
-        <button class="m3-seg-btn" id="tabManualBtn">Pievienot manuāli</button>
+
+      <div class="m3-segmented-row" role="tablist" aria-label="Pievienošanas veids">
+        <button type="button" role="tab" class="m3-seg-btn active" id="tabOnlineBtn" aria-selected="true">Meklēt katalogā</button>
+        <button type="button" role="tab" class="m3-seg-btn" id="tabManualBtn" aria-selected="false">Pievienot manuāli</button>
       </div>
 
       <!-- ONLINE SEARCH TAB -->
       <div id="onlinePane" style="display:flex;flex-direction:column;gap:12px;">
         <form id="onlineSearchForm" class="m3-docked-search" style="padding-right:6px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
-          <input type="search" id="onlineSearchInput" class="m3-search-input" placeholder="Meklēt staciju vai žanru..." enterkeyhint="search" />
+          <input type="search" id="onlineSearchInput" class="m3-search-input" placeholder="Meklēt staciju vai žanru..." aria-label="Meklēt katalogā" enterkeyhint="search" />
           <button type="submit" class="m3-filled-btn" style="height:38px;padding:0 16px;font-size:13px;">Meklēt</button>
         </form>
         <div id="quickPresetsRow" style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;"></div>
@@ -1713,13 +1555,13 @@
       <!-- MANUAL ADD TAB -->
       <form id="manualPane" style="display:none;flex-direction:column;gap:12px;">
         <div class="m3-field">
-          <label for="manName">Nosaukums *</label>
-          <input type="text" id="manName" class="m3-input" placeholder="piem., Kurzemes Radio" required />
+          <label for="manName">Nosaukums <span aria-hidden="true">*</span></label>
+          <input type="text" id="manName" class="m3-input" placeholder="piem., Kurzemes Radio" required aria-required="true" />
         </div>
         <div class="m3-field">
-          <label for="manUrl" id="manUrlLabel">Straumes adrese (HTTPS) *</label>
+          <label for="manUrl" id="manUrlLabel">Straumes adrese (HTTPS) <span aria-hidden="true">*</span></label>
           <div style="display:flex;gap:8px;">
-            <input type="url" id="manUrl" class="m3-input" style="flex:1;" placeholder="https://..." required />
+            <input type="url" id="manUrl" class="m3-input" style="flex:1;" pattern="https://.*" placeholder="https://..." required aria-required="true" />
             <button type="button" class="m3-tonal-btn" id="manTestBtn" style="height:48px;border-radius:12px;padding:0 14px;" title="Pārbaudīt straumi"></button>
           </div>
         </div>
@@ -1733,17 +1575,17 @@
             <option value="Džezs & Chill">Džezs & Chill</option>
           </select>
         </div>
-        <div class="m3-field" id="manColorField">
-          <label>Kartītes krāsa</label>
+        <fieldset class="m3-field" id="manColorField">
+          <legend>Kartītes krāsa</legend>
           <div class="grad-picker-row" id="gradPickerRow">
-            <button type="button" class="grad-choice grad-indigo selected" data-grad="grad-indigo"></button>
-            <button type="button" class="grad-choice grad-red" data-grad="grad-red"></button>
-            <button type="button" class="grad-choice grad-amber" data-grad="grad-amber"></button>
-            <button type="button" class="grad-choice grad-emerald" data-grad="grad-emerald"></button>
-            <button type="button" class="grad-choice grad-metal" data-grad="grad-metal"></button>
-            <button type="button" class="grad-choice grad-purple" data-grad="grad-purple"></button>
+            <button type="button" class="grad-choice grad-indigo selected" data-grad="grad-indigo" aria-label="Indigo krāsa"></button>
+            <button type="button" class="grad-choice grad-red" data-grad="grad-red" aria-label="Sarkana krāsa"></button>
+            <button type="button" class="grad-choice grad-amber" data-grad="grad-amber" aria-label="Dzintara krāsa"></button>
+            <button type="button" class="grad-choice grad-emerald" data-grad="grad-emerald" aria-label="Smaragda krāsa"></button>
+            <button type="button" class="grad-choice grad-metal" data-grad="grad-metal" aria-label="Tumši pelēka krāsa"></button>
+            <button type="button" class="grad-choice grad-purple" data-grad="grad-purple" aria-label="Violeta krāsa"></button>
           </div>
-        </div>
+        </fieldset>
         <div class="m3-field">
           <label for="manDesc">Īss apraksts</label>
           <input type="text" id="manDesc" class="m3-input" placeholder="Apraksts vai žanrs" />
@@ -1751,23 +1593,21 @@
         <button type="submit" class="m3-filled-btn">Saglabāt sarakstā</button>
       </form>
     </div>
-  </section>
+  </dialog>
 
   <audio id="audioPlayer" preload="none"></audio>
   <audio id="previewAudio" preload="none"></audio>
 
   <script>
-    /* ==========================================================================
-       XSS & URL SANITIZATION HELPERS
-       ========================================================================== */
+    /* iOS Safari detekcija (iOS ignorē audio.volume izmaiņas) */
+    const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (IS_IOS) document.documentElement.classList.add('is-ios');
+
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
 
@@ -1777,25 +1617,19 @@
       return /^https?:\/\//i.test(trimmed) ? trimmed : '';
     }
 
-    /* ==========================================================================
-       SVG ICON HELPERS (PURE MATERIAL 3 VECTORS — NO EMOJI SYMBOLS)
-       ========================================================================== */
     const ICONS = {
-      playSm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
-      stopSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>',
-      prevTrack: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line></svg>',
-      nextTrack: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line></svg>',
-      replay15: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><text x="12" y="15.5" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Roboto, sans-serif">15</text></svg>',
-      forward30: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><text x="12" y="15.5" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Roboto, sans-serif">30</text></svg>',
-      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>',
-      moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
-      radioArt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>',
-      radioArtLg: '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path></svg>'
+      playSm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
+      stopSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>',
+      prevTrack: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line></svg>',
+      nextTrack: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line></svg>',
+      replay15: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><text x="12" y="15.5" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Roboto, sans-serif">15</text></svg>',
+      forward30: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><text x="12" y="15.5" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Roboto, sans-serif">30</text></svg>',
+      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>',
+      moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
+      radioArt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>',
+      radioArtLg: '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path></svg>'
     };
 
-    /* ==========================================================================
-       SAFE STORAGE & DATA MODELS
-       ========================================================================== */
     const safeStorage = {
       get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
       set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
@@ -1804,262 +1638,36 @@
     const CATEGORIES = ['Visas', 'Favorīti', 'Latvijas', 'Metāls', 'Populārā', 'Klasiskā', 'Džezs & Chill'];
 
     const DEFAULT_STATIONS = [
-      {
-        id: 'lr1',
-        name: 'Latvijas Radio 1',
-        matchKeys: ['latvijas radio 1', 'lr1', 'lr 1'],
-        rbQuery: 'Latvijas Radio 1',
-        countryCode: 'LV',
-        genre: 'Latvijas',
-        description: 'Ziņas, analītika, diskusijas un kultūra',
-        url: 'https://5a44d7b21015b.streamlock.net/lr1/mp4:lr1/playlist.m3u8',
-        fallbackUrl: 'https://lr1mp1.latvijasradio.lv:8012/;',
-        grad: 'grad-red'
-      },
-      {
-        id: 'lr2',
-        name: 'Latvijas Radio 2',
-        matchKeys: ['latvijas radio 2', 'lr2', 'lr 2'],
-        rbQuery: 'Latvijas Radio 2',
-        countryCode: 'LV',
-        genre: 'Latvijas',
-        description: 'Dziesmas dzimtajā valodā',
-        url: 'https://5a44d7b21015b.streamlock.net/lr2/mp4:lr2/playlist.m3u8',
-        fallbackUrl: 'https://lr2mp1.latvijasradio.lv:8002/;',
-        grad: 'grad-amber'
-      },
-      {
-        id: 'lr3',
-        name: 'Latvijas Radio 3 - Klasika',
-        matchKeys: ['klasika', 'latvijas radio 3', 'lr3', 'lr 3'],
-        rbQuery: 'Klasika',
-        countryCode: 'LV',
-        genre: 'Klasiskā',
-        description: 'Klasiskā, džeza un laikmetīgā mūzika',
-        url: 'https://5a44d7b21015b.streamlock.net/lr3/mp4:lr3/playlist.m3u8',
-        fallbackUrl: 'https://lr3mp1.latvijasradio.lv:8004/;',
-        grad: 'grad-emerald'
-      },
-      {
-        id: 'lr5',
-        name: 'Latvijas Radio 5 - Pieci.lv',
-        matchKeys: ['pieci', 'latvijas radio 5', 'lr5', 'lr 5'],
-        rbQuery: 'Pieci',
-        countryCode: 'LV',
-        genre: 'Latvijas',
-        description: 'Jauniešu mūzika un aktuālie hiti',
-        url: 'https://5a44d7b21015b.streamlock.net/pieci/mp4:pieci/playlist.m3u8',
-        fallbackUrl: 'https://lr5mp1.latvijasradio.lv:8014/;',
-        grad: 'grad-indigo'
-      },
-      {
-        id: 'swh',
-        name: 'Radio SWH',
-        matchKeys: ['radio swh', 'swh'],
-        rbQuery: 'Radio SWH',
-        countryCode: 'LV',
-        genre: 'Latvijas',
-        description: 'Populārākā mūzika un labas ziņas Latvijā',
-        url: 'https://live.radioswh.lv:8443/swhmp3',
-        fallbackUrl: 'https://live.radioswh.lv:8443/swh',
-        grad: 'grad-teal'
-      },
-      {
-        id: 'ehr',
-        name: 'European Hit Radio',
-        matchKeys: ['european hit radio', 'ehr'],
-        rbQuery: 'European Hit Radio',
-        countryCode: 'LV',
-        genre: 'Populārā',
-        description: 'Eiropas aktuālāko hitu tops',
-        url: 'https://stream.ehrhiti.lv:8000/ehr.aac',
-        fallbackUrl: 'https://stream.ehrhiti.lv:8000/Stream_21.aac',
-        grad: 'grad-purple'
-      },
-      {
-        id: 'starfm',
-        name: 'Star FM Latvija',
-        matchKeys: ['star fm', 'starfm'],
-        rbQuery: 'Star FM',
-        countryCode: 'LV',
-        genre: 'Latvijas',
-        description: 'Labākā mūzika un rīta šovs Zoopasta',
-        url: 'https://starfm.live.advailo.com/audio/mp3/icecast.audio',
-        fallbackUrl: 'https://starfm.live.advailo.com/audio/aac/icecast.audio',
-        grad: 'grad-amber'
-      },
-      {
-        id: 'skonto',
-        name: 'Radio Skonto',
-        matchKeys: ['skonto'],
-        rbQuery: 'Skonto',
-        countryCode: 'LV',
-        genre: 'Latvijas',
-        description: 'Labākās dziesmas no 80. gadiem līdz šodienai',
-        url: 'https://stream.radioskonto.lv:8443/stereo',
-        fallbackUrl: 'https://stream.radioskonto.lv:8443/mp3',
-        grad: 'grad-red'
-      },
-      {
-        id: 'somafm-metal',
-        name: 'SomaFM: Metal Detector',
-        matchKeys: ['metal detector'],
-        rbQuery: 'metal detector',
-        genre: 'Metāls',
-        description: 'Death, Black, Doom, Thrash & Speed Metal',
-        url: 'https://ice6.somafm.com/metal-128-mp3',
-        fallbackUrl: 'https://ice4.somafm.com/metal-128-mp3',
-        grad: 'grad-metal'
-      },
-      {
-        id: 'death-fm',
-        name: 'Death.FM',
-        matchKeys: ['death.fm', 'death fm'],
-        rbQuery: 'Death.FM',
-        genre: 'Metāls',
-        description: 'Death Metal, Brutal Death & Grindcore 24/7',
-        url: 'https://hi5.death.fm/',
-        fallbackUrl: 'https://lo5.death.fm/',
-        grad: 'grad-crimson'
-      },
-      {
-        id: 'chronix-aggression',
-        name: 'ChroniX Aggression',
-        matchKeys: ['chronix'],
-        rbQuery: 'ChroniX',
-        genre: 'Metāls',
-        description: 'Death Metal, Thrash & Extreme Heavy Metal',
-        url: 'https://usa17.fastcast4u.com/proxy/chronixaggression?mp=/1',
-        fallbackUrl: 'https://stream.laut.fm/chronix.m3u',
-        grad: 'grad-metal'
-      },
-      {
-        id: 'speed-thrash',
-        name: 'Speed & Thrash Metal Radio',
-        matchKeys: ['thrash'],
-        rbQuery: 'thrash metal',
-        genre: 'Metāls',
-        description: 'Ātrais Speed Metal un klasiskais Thrash Metal',
-        url: 'https://stream.laut.fm/thrash',
-        fallbackUrl: 'https://stream.rockantenne.de/heavy-metal/stream/mp3',
-        grad: 'grad-crimson'
-      },
-      {
-        id: 'brutal-death',
-        name: 'Brutal Death Metal Radio',
-        matchKeys: ['deathmetal', 'death metal'],
-        rbQuery: 'death metal',
-        genre: 'Metāls',
-        description: 'Ekstrēmais Death Metal un Technical Death 24/7',
-        url: 'https://stream.laut.fm/deathmetal',
-        fallbackUrl: 'https://streams.radiobob.de/bob-deathmetal/mp3-192/mediaplayer',
-        grad: 'grad-metal'
-      },
-      {
-        id: 'heavy-speed-metal',
-        name: 'ROCK ANTENNE Heavy & Speed Metal',
-        matchKeys: ['heavy metal', 'speed metal'],
-        rbQuery: 'heavy metal',
-        genre: 'Metāls',
-        description: 'Klasiskais Speed, Power un Heavy Metal 24/7',
-        url: 'https://stream.rockantenne.de/heavy-metal/stream/mp3',
-        fallbackUrl: 'https://streams.radiobob.de/bob-metal/mp3-192/mediaplayer',
-        grad: 'grad-crimson'
-      },
-      {
-        id: 'radio-paradise',
-        name: 'Radio Paradise (Main Mix)',
-        genre: 'Populārā',
-        description: 'Kvalitatīva eklektiskā mūzika bez reklāmām',
-        url: 'https://stream.radioparadise.com/aac-128',
-        fallbackUrl: 'https://stream.radioparadise.com/mp3-128',
-        grad: 'grad-indigo'
-      },
-      {
-        id: 'swiss-classic',
-        name: 'Radio Swiss Classic',
-        genre: 'Klasiskā',
-        description: 'Šveices klasiskās mūzikas izlase 24/7',
-        url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128',
-        fallbackUrl: 'https://stream.srg-ssr.ch/m/rsc_de/aacp_96',
-        grad: 'grad-emerald'
-      },
-      {
-        id: 'swiss-jazz',
-        name: 'Radio Swiss Jazz',
-        genre: 'Džezs & Chill',
-        description: 'Džezs, souls un blūzs no Šveices',
-        url: 'https://stream.srg-ssr.ch/m/rsj/mp3_128',
-        fallbackUrl: 'https://stream.srg-ssr.ch/m/rsj/aacp_96',
-        grad: 'grad-amber'
-      },
-      {
-        id: 'somafm-groove',
-        name: 'SomaFM: Groove Salad',
-        rbQuery: 'groove salad',
-        genre: 'Džezs & Chill',
-        description: 'Ambient, downtempo un elektroniskais chill',
-        url: 'https://ice6.somafm.com/groovesalad-128-mp3',
-        fallbackUrl: 'https://ice4.somafm.com/groovesalad-128-mp3',
-        grad: 'grad-teal'
-      }
+      { id: 'lr1', name: 'Latvijas Radio 1', matchKeys: ['latvijas radio 1', 'lr1', 'lr 1'], rbQuery: 'Latvijas Radio 1', countryCode: 'LV', genre: 'Latvijas', description: 'Ziņas, analītika, diskusijas un kultūra', url: 'https://5a44d7b21015b.streamlock.net/lr1/mp4:lr1/playlist.m3u8', fallbackUrl: 'https://lr1mp1.latvijasradio.lv:8012/;', grad: 'grad-red' },
+      { id: 'lr2', name: 'Latvijas Radio 2', matchKeys: ['latvijas radio 2', 'lr2', 'lr 2'], rbQuery: 'Latvijas Radio 2', countryCode: 'LV', genre: 'Latvijas', description: 'Dziesmas dzimtajā valodā', url: 'https://5a44d7b21015b.streamlock.net/lr2/mp4:lr2/playlist.m3u8', fallbackUrl: 'https://lr2mp1.latvijasradio.lv:8002/;', grad: 'grad-amber' },
+      { id: 'lr3', name: 'Latvijas Radio 3 - Klasika', matchKeys: ['klasika', 'latvijas radio 3', 'lr3', 'lr 3'], rbQuery: 'Klasika', countryCode: 'LV', genre: 'Klasiskā', description: 'Klasiskā, džeza un laikmetīgā mūzika', url: 'https://5a44d7b21015b.streamlock.net/lr3/mp4:lr3/playlist.m3u8', fallbackUrl: 'https://lr3mp1.latvijasradio.lv:8004/;', grad: 'grad-emerald' },
+      { id: 'lr5', name: 'Latvijas Radio 5 - Pieci.lv', matchKeys: ['pieci', 'latvijas radio 5', 'lr5', 'lr 5'], rbQuery: 'Pieci', countryCode: 'LV', genre: 'Latvijas', description: 'Jauniešu mūzika un aktuālie hiti', url: 'https://5a44d7b21015b.streamlock.net/pieci/mp4:pieci/playlist.m3u8', fallbackUrl: 'https://lr5mp1.latvijasradio.lv:8014/;', grad: 'grad-indigo' },
+      { id: 'swh', name: 'Radio SWH', matchKeys: ['radio swh', 'swh'], rbQuery: 'Radio SWH', countryCode: 'LV', genre: 'Latvijas', description: 'Populārākā mūzika un labas ziņas Latvijā', url: 'https://live.radioswh.lv:8443/swhmp3', fallbackUrl: 'https://live.radioswh.lv:8443/swh', grad: 'grad-teal' },
+      { id: 'ehr', name: 'European Hit Radio', matchKeys: ['european hit radio', 'ehr'], rbQuery: 'European Hit Radio', countryCode: 'LV', genre: 'Populārā', description: 'Eiropas aktuālāko hitu tops', url: 'https://stream.ehrhiti.lv:8000/ehr.aac', fallbackUrl: 'https://stream.ehrhiti.lv:8000/Stream_21.aac', grad: 'grad-purple' },
+      { id: 'starfm', name: 'Star FM Latvija', matchKeys: ['star fm', 'starfm'], rbQuery: 'Star FM', countryCode: 'LV', genre: 'Latvijas', description: 'Labākā mūzika un rīta šovs Zoopasta', url: 'https://starfm.live.advailo.com/audio/mp3/icecast.audio', fallbackUrl: 'https://starfm.live.advailo.com/audio/aac/icecast.audio', grad: 'grad-amber' },
+      { id: 'skonto', name: 'Radio Skonto', matchKeys: ['skonto'], rbQuery: 'Skonto', countryCode: 'LV', genre: 'Latvijas', description: 'Labākās dziesmas no 80. gadiem līdz šodienai', url: 'https://stream.radioskonto.lv:8443/stereo', fallbackUrl: 'https://stream.radioskonto.lv:8443/mp3', grad: 'grad-red' },
+      { id: 'somafm-metal', name: 'SomaFM: Metal Detector', matchKeys: ['metal detector'], rbQuery: 'metal detector', genre: 'Metāls', description: 'Death, Black, Doom, Thrash & Speed Metal', url: 'https://ice6.somafm.com/metal-128-mp3', fallbackUrl: 'https://ice4.somafm.com/metal-128-mp3', grad: 'grad-metal' },
+      { id: 'death-fm', name: 'Death.FM', matchKeys: ['death.fm', 'death fm'], rbQuery: 'Death.FM', genre: 'Metāls', description: 'Death Metal, Brutal Death & Grindcore 24/7', url: 'https://hi5.death.fm/', fallbackUrl: 'https://lo5.death.fm/', grad: 'grad-crimson' },
+      { id: 'chronix-aggression', name: 'ChroniX Aggression', matchKeys: ['chronix'], rbQuery: 'ChroniX', genre: 'Metāls', description: 'Death Metal, Thrash & Extreme Heavy Metal', url: 'https://usa17.fastcast4u.com/proxy/chronixaggression?mp=/1', fallbackUrl: 'https://stream.laut.fm/chronix.m3u', grad: 'grad-metal' },
+      { id: 'speed-thrash', name: 'Speed & Thrash Metal Radio', matchKeys: ['thrash'], rbQuery: 'thrash metal', genre: 'Metāls', description: 'Ātrais Speed Metal un klasiskais Thrash Metal', url: 'https://stream.laut.fm/thrash', fallbackUrl: 'https://stream.rockantenne.de/heavy-metal/stream/mp3', grad: 'grad-crimson' },
+      { id: 'brutal-death', name: 'Brutal Death Metal Radio', matchKeys: ['deathmetal', 'death metal'], rbQuery: 'death metal', genre: 'Metāls', description: 'Ekstrēmais Death Metal un Technical Death 24/7', url: 'https://stream.laut.fm/deathmetal', fallbackUrl: 'https://streams.radiobob.de/bob-deathmetal/mp3-192/mediaplayer', grad: 'grad-metal' },
+      { id: 'heavy-speed-metal', name: 'ROCK ANTENNE Heavy & Speed Metal', matchKeys: ['heavy metal', 'speed metal'], rbQuery: 'heavy metal', genre: 'Metāls', description: 'Klasiskais Speed, Power un Heavy Metal 24/7', url: 'https://stream.rockantenne.de/heavy-metal/stream/mp3', fallbackUrl: 'https://streams.radiobob.de/bob-metal/mp3-192/mediaplayer', grad: 'grad-crimson' },
+      { id: 'radio-paradise', name: 'Radio Paradise (Main Mix)', genre: 'Populārā', description: 'Kvalitatīva eklektiskā mūzika bez reklāmām', url: 'https://stream.radioparadise.com/aac-128', fallbackUrl: 'https://stream.radioparadise.com/mp3-128', grad: 'grad-indigo' },
+      { id: 'swiss-classic', name: 'Radio Swiss Classic', genre: 'Klasiskā', description: 'Šveices klasiskās mūzikas izlase 24/7', url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128', fallbackUrl: 'https://stream.srg-ssr.ch/m/rsc_de/aacp_96', grad: 'grad-emerald' },
+      { id: 'swiss-jazz', name: 'Radio Swiss Jazz', genre: 'Džezs & Chill', description: 'Džezs, souls un blūzs no Šveices', url: 'https://stream.srg-ssr.ch/m/rsj/mp3_128', fallbackUrl: 'https://stream.srg-ssr.ch/m/rsj/aacp_96', grad: 'grad-amber' },
+      { id: 'somafm-groove', name: 'SomaFM: Groove Salad', rbQuery: 'groove salad', genre: 'Džezs & Chill', description: 'Ambient, downtempo un elektroniskais chill', url: 'https://ice6.somafm.com/groovesalad-128-mp3', fallbackUrl: 'https://ice4.somafm.com/groovesalad-128-mp3', grad: 'grad-teal' }
     ];
 
     const DEFAULT_PODCASTS = [
-      {
-        id: 'pod-krustpunkta',
-        name: 'Krustpunktā (Latvijas Radio 1)',
-        description: 'Aktuālo notikumu analīze un diskusijas',
-        rssUrl: 'https://lr1.lsm.lv/lv/lr1/raidijumi/krustpunkta/rss/',
-        itunesQuery: 'Krustpunktā Latvijas Radio',
-        grad: 'grad-red'
-      },
-      {
-        id: 'pod-zinamais',
-        name: 'Zināmais nezināmajā (LR1)',
-        description: 'Zinātne, daba, tehnoloģijas un cilvēks',
-        rssUrl: 'https://lr1.lsm.lv/lv/lr1/raidijumi/zinamais-nezinamaja/rss/',
-        itunesQuery: 'Zināmais nezināmajā',
-        grad: 'grad-emerald'
-      },
-      {
-        id: 'pod-kulturas-rondo',
-        name: 'Kultūras Rondo (LR1)',
-        description: 'Kultūras notikumi, recenzijas un sarunas',
-        rssUrl: 'https://lr1.lsm.lv/lv/lr1/raidijumi/kulturas-rondo/rss/',
-        itunesQuery: 'Kultūras Rondo',
-        grad: 'grad-indigo'
-      },
-      {
-        id: 'pod-pieci',
-        name: 'Pieci.lv Raidieraksti',
-        description: 'Jauniešu kultūra, intervijas un aktuālās tēmas',
-        rssUrl: 'https://pieci.lsm.lv/lv/lr5/raidijumi/rss/',
-        itunesQuery: 'Pieci.lv',
-        grad: 'grad-purple'
-      },
-      {
-        id: 'pod-bize',
-        name: 'Bize Vaļā',
-        description: 'Sarunas par dzīvi, kultūru un aktuālo Latvijā',
-        rssUrl: 'https://anchor.fm/s/1127d60c/podcast/rss',
-        itunesQuery: 'Bize Vaļā',
-        grad: 'grad-amber'
-      },
-      {
-        id: 'pod-musu-laiks',
-        name: 'Mūsu Laiks / LSM Podkāsti',
-        description: 'Sabiedrības, vēstures un aktuālo notikumu raidieraksti',
-        rssUrl: 'https://www.lsm.lv/rss/?lang=lv&catid=14',
-        itunesQuery: 'Latvijas Radio',
-        grad: 'grad-teal'
-      }
+      { id: 'pod-krustpunkta', name: 'Krustpunktā (Latvijas Radio 1)', description: 'Aktuālo notikumu analīze un diskusijas', rssUrl: 'https://lr1.lsm.lv/lv/lr1/raidijumi/krustpunkta/rss/', itunesQuery: 'Krustpunktā Latvijas Radio', grad: 'grad-red' },
+      { id: 'pod-zinamais', name: 'Zināmais nezināmajā (LR1)', description: 'Zinātne, daba, tehnoloģijas un cilvēks', rssUrl: 'https://lr1.lsm.lv/lv/lr1/raidijumi/zinamais-nezinamaja/rss/', itunesQuery: 'Zināmais nezināmajā', grad: 'grad-emerald' },
+      { id: 'pod-kulturas-rondo', name: 'Kultūras Rondo (LR1)', description: 'Kultūras notikumi, recenzijas un sarunas', rssUrl: 'https://lr1.lsm.lv/lv/lr1/raidijumi/kulturas-rondo/rss/', itunesQuery: 'Kultūras Rondo', grad: 'grad-indigo' },
+      { id: 'pod-pieci', name: 'Pieci.lv Raidieraksti', description: 'Jauniešu kultūra, intervijas un aktuālās tēmas', rssUrl: 'https://pieci.lsm.lv/lv/lr5/raidijumi/rss/', itunesQuery: 'Pieci.lv', grad: 'grad-purple' },
+      { id: 'pod-bize', name: 'Bize Vaļā', description: 'Sarunas par dzīvi, kultūru un aktuālo Latvijā', rssUrl: 'https://anchor.fm/s/1127d60c/podcast/rss', itunesQuery: 'Bize Vaļā', grad: 'grad-amber' },
+      { id: 'pod-musu-laiks', name: 'Mūsu Laiks / LSM Podkāsti', description: 'Sabiedrības, vēstures un aktuālo notikumu raidieraksti', rssUrl: 'https://www.lsm.lv/rss/?lang=lv&catid=14', itunesQuery: 'Latvijas Radio', grad: 'grad-teal' }
     ];
 
-    /* ==========================================================================
-       APP STATE
-       ========================================================================== */
-    let appMode = 'radio'; // 'radio' | 'podcasts'
+    let appMode = 'radio';
     let stations = [];
     let podcasts = [];
     let favorites = [];
@@ -2069,7 +1677,7 @@
     let selectedCategory = 'Visas';
     let searchQuery = '';
 
-    let playbackType = 'radio'; // 'radio' | 'podcast'
+    let playbackType = 'radio';
     let currentStationId = null;
     let currentEpisode = null;
     let activePodcastObj = null;
@@ -2114,26 +1722,14 @@
       applyThemeAndPalette(savedTheme, savedPalette);
     }
 
-    function saveCustomStations() {
-      safeStorage.set('m3_radio_custom_v1', JSON.stringify(stations.filter(s => s.isCustom)));
-    }
-
-    function saveCustomPodcasts() {
-      safeStorage.set('m3_podcasts_custom_v1', JSON.stringify(podcasts.filter(p => p.isCustom)));
-    }
-
+    function saveCustomStations() { safeStorage.set('m3_radio_custom_v1', JSON.stringify(stations.filter(s => s.isCustom))); }
+    function saveCustomPodcasts() { safeStorage.set('m3_podcasts_custom_v1', JSON.stringify(podcasts.filter(p => p.isCustom))); }
     function saveFavorites() {
       safeStorage.set('m3_radio_favs', JSON.stringify(favorites));
       safeStorage.set('m3_pod_favs', JSON.stringify(podcastFavorites));
     }
+    function recordLastStation(id) { safeStorage.set('m3_radio_last_station', id); }
 
-    function recordLastStation(id) {
-      safeStorage.set('m3_radio_last_station', id);
-    }
-
-    /* ==========================================================================
-       DIRECT CLIENT-SIDE PODCAST RSS & ITUNES RESOLVER
-       ========================================================================== */
     function stripHtml(htmlStr) {
       if (!htmlStr) return '';
       const tmp = document.createElement('div');
@@ -2148,7 +1744,7 @@
 
       const channelTitle = doc.querySelector('channel > title')?.textContent?.trim() || fallbackTitle;
       const channelImg = doc.querySelector('channel > image > url')?.textContent?.trim() ||
-                         doc.querySelector('itunes\\:image, image')?.getAttribute('href') || '';
+                         doc.querySelector('itunes\:image, image')?.getAttribute('href') || '';
 
       const items = Array.from(doc.querySelectorAll('item')).slice(0, 25);
       const episodes = [];
@@ -2157,14 +1753,14 @@
         const enclosure = item.querySelector('enclosure');
         let audioUrl = enclosure?.getAttribute('url') || '';
         if (!audioUrl) {
-          const media = item.querySelector('media\\:content, content');
+          const media = item.querySelector('media\:content, content');
           audioUrl = media?.getAttribute('url') || '';
         }
         if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) return;
 
         const title = item.querySelector('title')?.textContent?.trim() || 'Epizode';
         const rawDesc = item.querySelector('description')?.textContent ||
-                        item.querySelector('itunes\\:summary')?.textContent || '';
+                        item.querySelector('itunes\:summary')?.textContent || '';
         const description = stripHtml(rawDesc).slice(0, 420);
 
         const pubRaw = item.querySelector('pubDate')?.textContent?.trim() || '';
@@ -2175,17 +1771,9 @@
             pubDate = d.toLocaleDateString('lv-LV', { day: 'numeric', month: 'short', year: 'numeric' });
           }
         }
-        const duration = item.querySelector('itunes\\:duration, duration')?.textContent?.trim() || '';
+        const duration = item.querySelector('itunes\:duration, duration')?.textContent?.trim() || '';
 
-        episodes.push({
-          title,
-          description,
-          audioUrl,
-          pubDate,
-          duration,
-          podcastName: channelTitle,
-          artworkUrl: channelImg
-        });
+        episodes.push({ title, description, audioUrl, pubDate, duration, podcastName: channelTitle, artworkUrl: channelImg });
       });
 
       return episodes.length > 0 ? { title: channelTitle, artworkUrl: channelImg, episodes } : null;
@@ -2225,9 +1813,7 @@
         if (cached) {
           try {
             const parsed = JSON.parse(cached);
-            if (Date.now() - parsed.ts < 3600 * 1000 && parsed.episodes?.length > 0) {
-              return parsed.episodes;
-            }
+            if (Date.now() - parsed.ts < 3600 * 1000 && parsed.episodes?.length > 0) return parsed.episodes;
           } catch (e) {}
         }
       }
@@ -2308,10 +1894,8 @@
         if (raw) cachedEntry = JSON.parse(raw);
       } catch (e) {}
 
-      // Stale-While-Revalidate: show cached episodes immediately (0ms wait)
       if (!forceRefresh && cachedEntry && Array.isArray(cachedEntry.episodes) && cachedEntry.episodes.length > 0) {
         renderEpisodesInSheet(cachedEntry.episodes, podcast);
-        // If cache is older than 30 mins, silently check RSS in background for new episodes
         if (Date.now() - (cachedEntry.ts || 0) > 30 * 60 * 1000) {
           loadPodcastEpisodesDirect(podcast, true).then(fresh => {
             if (fresh && fresh.length > 0 && activePodcastObj && activePodcastObj.id === podcast.id) {
@@ -2359,8 +1943,10 @@
 
         const card = document.createElement('div');
         card.className = 'episode-card' + (isCurrentEp ? ' playing' : '');
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
         card.innerHTML = `
-          <div class="ep-play-circle">
+          <div class="ep-play-circle" aria-hidden="true">
             ${isCurrentEp && isPlaying
               ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>'
               : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
@@ -2372,10 +1958,9 @@
             ${pct > 0 ? `<div class="ep-progress-track"><div class="ep-progress-fill" style="width:${pct}%"></div></div>` : ''}
           </div>
         `;
-        card.addEventListener('click', () => {
-          if (isCurrentEp) {
-            togglePlayPause();
-          } else {
+        const triggerPlay = () => {
+          if (isCurrentEp) togglePlayPause();
+          else {
             playPodcastEpisode({
               ...ep,
               podcastId: podcast.id,
@@ -2384,16 +1969,16 @@
             });
           }
           renderEpisodesInSheet(episodes, podcast);
-        });
+        };
+        card.addEventListener('click', triggerPlay);
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerPlay(); } });
         box.appendChild(card);
       });
     }
 
-    /* ==========================================================================
-       AUDIO ENGINE (LIVE RADIO + PODCAST EPISODES)
-       ========================================================================== */
+    /* AUDIO ENGINE */
     const audioEl = document.getElementById('audioPlayer');
-    audioEl.volume = 0.85;
+    if (!IS_IOS) audioEl.volume = 0.85;
 
     function formatTime(sec) {
       if (!sec || isNaN(sec) || !isFinite(sec)) return '0:00';
@@ -2421,19 +2006,13 @@
       clearLiveWatchdogs();
       updatePlayerUI(reasonText);
       liveReconnectTimer = setTimeout(() => {
-        if (playbackType === 'radio' && isPlaying && currentStationId) {
-          playStation(currentStationId);
-        }
+        if (playbackType === 'radio' && isPlaying && currentStationId) playStation(currentStationId);
       }, 2500);
     }
 
     audioEl.addEventListener('ended', () => {
-      if (playbackType === 'radio' && isPlaying && currentStationId) {
-        scheduleLiveReconnect('Straume pārtrūka — atjauno...');
-      } else if (playbackType === 'podcast') {
-        isPlaying = false;
-        updatePlayerUI('Epizode pabeigta');
-      }
+      if (playbackType === 'radio' && isPlaying && currentStationId) scheduleLiveReconnect('Straume pārtrūka — atjauno...');
+      else if (playbackType === 'podcast') { isPlaying = false; updatePlayerUI('Epizode pabeigta'); }
     });
 
     audioEl.addEventListener('stalled', () => {
@@ -2458,9 +2037,7 @@
     });
 
     audioEl.addEventListener('timeupdate', () => {
-      if (playbackType === 'radio' && isPlaying) {
-        clearLiveWatchdogs();
-      }
+      if (playbackType === 'radio' && isPlaying) clearLiveWatchdogs();
       if (playbackType === 'podcast' && currentEpisode && audioEl.duration) {
         const cur = audioEl.currentTime;
         const dur = audioEl.duration;
@@ -2471,10 +2048,7 @@
         seekSlider.value = Math.floor(cur);
         document.getElementById('seekCurrentTime').textContent = formatTime(cur);
         document.getElementById('seekTotalTime').textContent = formatTime(dur);
-
-        // #3. Update Mini-Player 3dp Linear Progress Bar
-        const miniBar = document.getElementById('miniLinearProgress');
-        miniBar.style.width = `${pct}%`;
+        document.getElementById('miniLinearProgress').style.width = `${pct}%`;
 
         if (Math.abs(cur - lastProgressSaveSec) >= 5) {
           lastProgressSaveSec = cur;
@@ -2598,14 +2172,13 @@
           if (!res.ok) continue;
           const data = await res.json();
           const valid = data
-            .filter(item => item.url_resolved && /^https?:\/\//i.test(item.url_resolved))
+            .filter(item => item.url_resolved && /^https:\/\//i.test(item.url_resolved))
             .map(item => ({
               name: (item.name || '').toLowerCase(),
               url: item.url_resolved,
-              isHttps: item.url_resolved.startsWith('https://'),
-              hasPort: /:\d+/.test(item.url_resolved.replace(/^https?:\/\//, ''))
+              hasPort: /:\d+/.test(item.url_resolved.replace(/^https:\/\//, ''))
             }));
-          valid.sort((a, b) => (a.isHttps !== b.isHttps ? (a.isHttps ? -1 : 1) : (a.hasPort !== b.hasPort ? (a.hasPort ? 1 : -1) : 0)));
+          valid.sort((a, b) => (a.hasPort !== b.hasPort ? (a.hasPort ? 1 : -1) : 0));
           if (valid.length > 0) return valid;
         } catch (e) {}
       }
@@ -2726,13 +2299,12 @@
       renderMainList();
     });
 
-    /* ==========================================================================
-       #5. ENHANCED ANDROID MEDIA SESSION API (LOCK SCREEN SEEK -15s / +30s)
-       ========================================================================== */
     function updateMediaSession(item, playing) {
       if (!('mediaSession' in navigator) || !item) return;
       try {
-        const artwork = item.artworkUrl ? [{ src: item.artworkUrl, sizes: '512x512', type: 'image/jpeg' }] : [];
+        const artwork = item.artworkUrl
+          ? [{ src: item.artworkUrl, sizes: '512x512', type: 'image/jpeg' }]
+          : [{ src: './icon-512.png', sizes: '512x512', type: 'image/png' }];
         navigator.mediaSession.metadata = new MediaMetadata({
           title: item.name,
           artist: item.genre || 'Internetradio',
@@ -2784,18 +2356,19 @@
       playStation(list[nextIdx].id);
     }
 
-    /* ==========================================================================
-       UI RENDERING (UNIFIED SWIPE-TO-DELETE & FAVORITES FOR RADIO + PODCASTS)
-       ========================================================================== */
     function switchMode(newMode) {
       appMode = newMode;
       safeStorage.set('m3_radio_app_mode', newMode);
       const isRadio = newMode === 'radio';
 
-      document.getElementById('modeRadioBtn').classList.toggle('active', isRadio);
-      document.getElementById('modeRadioBtn').setAttribute('aria-selected', String(isRadio));
-      document.getElementById('modePodcastsBtn').classList.toggle('active', !isRadio);
-      document.getElementById('modePodcastsBtn').setAttribute('aria-selected', String(!isRadio));
+      const rBtn = document.getElementById('modeRadioBtn');
+      const pBtn = document.getElementById('modePodcastsBtn');
+      rBtn.classList.toggle('active', isRadio);
+      rBtn.setAttribute('aria-selected', String(isRadio));
+      rBtn.setAttribute('tabindex', isRadio ? '0' : '-1');
+      pBtn.classList.toggle('active', !isRadio);
+      pBtn.setAttribute('aria-selected', String(!isRadio));
+      pBtn.setAttribute('tabindex', !isRadio ? '0' : '-1');
 
       document.getElementById('categoryChips').style.display = isRadio ? 'flex' : 'none';
       document.getElementById('searchInput').placeholder = isRadio ? 'Meklēt staciju vai žanru...' : 'Meklēt latviešu podkāstu...';
@@ -2808,8 +2381,10 @@
       container.innerHTML = '';
       CATEGORIES.forEach(cat => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'm3-filter-chip' + (selectedCategory === cat ? ' selected' : '');
-        btn.innerHTML = `<svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${cat}</span>`;
+        btn.setAttribute('aria-pressed', String(selectedCategory === cat));
+        btn.innerHTML = `<svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${cat}</span>`;
         btn.addEventListener('click', () => { selectedCategory = cat; renderCategories(); renderMainList(); });
         container.appendChild(btn);
       });
@@ -2832,10 +2407,7 @@
         if (!isDragging) return;
         const dx = e.touches[0].clientX - startX;
         const dy = e.touches[0].clientY - startY;
-        if (!didSwipe && Math.abs(dy) > Math.abs(dx)) {
-          isDragging = false;
-          return;
-        }
+        if (!didSwipe && Math.abs(dy) > Math.abs(dx)) { isDragging = false; return; }
         if (dx > 8) {
           didSwipe = true;
           deltaX = dx;
@@ -2859,10 +2431,7 @@
         } else {
           card.style.transition = 'transform 0.22s var(--ease-standard)';
           card.style.transform = 'translateX(0)';
-          setTimeout(() => {
-            wrap.classList.remove('swiping');
-            didSwipe = false;
-          }, 220);
+          setTimeout(() => { wrap.classList.remove('swiping'); didSwipe = false; }, 220);
         }
       });
 
@@ -2902,8 +2471,9 @@
 
           const card = document.createElement('article');
           card.className = 'm3-station-card';
+          card.tabIndex = 0;
           card.innerHTML = `
-            <div class="station-avatar ${escapeHTML(pod.grad || 'grad-indigo')}">${avatarHtml}</div>
+            <div class="station-avatar ${escapeHTML(pod.grad || 'grad-indigo')}" aria-hidden="true">${avatarHtml}</div>
             <div class="station-info">
               <div class="station-title-row">
                 <span class="station-name">${escapeHTML(pod.name)}</span>
@@ -2911,8 +2481,8 @@
               <div class="station-subtitle">${escapeHTML(pod.description || 'Latviešu raidieraksts')}</div>
             </div>
             <div class="card-actions">
-              <button class="fav-btn ${isFav ? 'is-fav' : ''}" title="Favorīts">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+              <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" title="Favorīts" aria-label="Pievienot podkāstu favorītiem" aria-pressed="${isFav}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
                 </svg>
               </button>
@@ -2925,6 +2495,9 @@
             if (e.target.closest('.fav-btn')) { e.stopPropagation(); togglePodcastFavorite(pod.id); return; }
             openPodcastEpisodesSheet(pod, false);
           });
+          card.addEventListener('keydown', (e) => {
+            if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPodcastEpisodesSheet(pod, false); }
+          });
 
           wrap.appendChild(card);
           list.appendChild(wrap);
@@ -2932,7 +2505,6 @@
         return;
       }
 
-      // Radio Stations List
       const filtered = getFilteredStations();
       if (filtered.length === 0) {
         list.innerHTML = `<div class="empty-state">Nav atrastu radiostaciju izvēlētajā kategorijā.</div>`;
@@ -2963,8 +2535,9 @@
 
         const card = document.createElement('article');
         card.className = 'm3-station-card' + (isCurrent ? ' active' : '');
+        card.tabIndex = 0;
         card.innerHTML = `
-          <div class="station-avatar ${escapeHTML(st.grad || 'grad-indigo')}">${initials}${avatarOverlay}</div>
+          <div class="station-avatar ${escapeHTML(st.grad || 'grad-indigo')}" aria-hidden="true">${initials}${avatarOverlay}</div>
           <div class="station-info">
             <div class="station-title-row">
               <span class="station-name">${escapeHTML(st.name)}</span>
@@ -2973,8 +2546,8 @@
             <div class="station-subtitle">${escapeHTML(st.description || st.genre)}</div>
           </div>
           <div class="card-actions">
-            <button class="fav-btn ${isFav ? 'is-fav' : ''}" title="Favorīts">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+            <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" title="Favorīts" aria-label="Pievienot staciju favorītiem" aria-pressed="${isFav}">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
               </svg>
             </button>
@@ -2986,6 +2559,12 @@
           if (checkDidSwipe()) { e.stopPropagation(); return; }
           if (e.target.closest('.fav-btn')) { e.stopPropagation(); toggleFavorite(st.id); return; }
           isCurrent ? togglePlayPause() : playStation(st.id);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            isCurrent ? togglePlayPause() : playStation(st.id);
+          }
         });
 
         wrap.appendChild(card);
@@ -3112,7 +2691,7 @@
         npModeLabel.textContent = 'Podkāsts';
 
         const isFav = currentEpisode.podcastId && podcastFavorites.includes(currentEpisode.podcastId);
-        npFavBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`;
+        npFavBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`;
         npFavBtn.style.color = isFav ? 'var(--md-sys-color-primary)' : '';
       } else {
         const station = stations.find(s => s.id === currentStationId);
@@ -3135,7 +2714,7 @@
           npArtwork.className = `np-artwork ${station.grad || 'grad-indigo'}`;
 
           const isFav = favorites.includes(station.id);
-          npFavBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`;
+          npFavBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`;
           npFavBtn.style.color = isFav ? 'var(--md-sys-color-primary)' : '';
         }
       }
@@ -3154,9 +2733,6 @@
       npPlayIcon.innerHTML = iconSvg;
     }
 
-    /* ==========================================================================
-       SHEETS, SNACKBAR, TIMER, THEME & BACKUP EXPORT/IMPORT
-       ========================================================================== */
     let snackbarCallback = null;
 
     function showSnackbar(message, showRetry = false, customActionLabel = '', customActionFn = null) {
@@ -3185,32 +2761,43 @@
       document.getElementById('m3Snackbar').classList.remove('visible');
     }
 
-    function openSheet(sheetId, fromHistory = false) {
-      closeAllSheets(true);
+    /* NATIVE <dialog> BOTTOM SHEETS MANAGEMENT */
+    function openSheet(sheetId) {
+      closeAllSheets();
+      const dlg = document.getElementById(sheetId);
+      if (!dlg) return;
       activeSheetId = sheetId;
-      const sheetEl = document.getElementById(sheetId);
-      sheetEl.style.transform = '';
-      sheetEl.classList.remove('dragging');
-      document.getElementById('sheetScrim').classList.add('open');
-      sheetEl.classList.add('open');
-      if (!fromHistory) { try { history.pushState({ sheet: sheetId }, '', '#sheet'); } catch (e) {} }
+      dlg.style.transform = '';
+      dlg.classList.remove('dragging');
+      if (typeof dlg.showModal === 'function' && !dlg.open) {
+        dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
     }
 
-    function closeAllSheets(skipHistoryBack = false) {
+    function closeAllSheets() {
       stopPreviewAudio();
-      const wasOpen = activeSheetId !== null;
       activeSheetId = null;
-      document.getElementById('sheetScrim').classList.remove('open');
-      document.querySelectorAll('.m3-bottom-sheet').forEach(s => {
-        s.classList.remove('dragging');
-        s.classList.remove('open');
-        s.style.transform = '';
+      document.querySelectorAll('dialog.m3-dialog-sheet').forEach(dlg => {
+        dlg.classList.remove('dragging');
+        dlg.style.transform = '';
+        if (dlg.open && typeof dlg.close === 'function') dlg.close();
+        else dlg.removeAttribute('open');
       });
-      if (wasOpen && !skipHistoryBack && location.hash === '#sheet') { try { history.back(); } catch (e) {} }
     }
 
     function initBottomSheetSwipeDown() {
-      document.querySelectorAll('.m3-bottom-sheet').forEach(sheet => {
+      document.querySelectorAll('dialog.m3-dialog-sheet').forEach(sheet => {
+        // Klikšķis uz ::backdrop aizver dialogu
+        sheet.addEventListener('click', (e) => {
+          if (e.target === sheet) closeAllSheets();
+        });
+        sheet.addEventListener('close', () => {
+          stopPreviewAudio();
+          if (activeSheetId === sheet.id) activeSheetId = null;
+        });
+
         let startY = 0, currentDeltaY = 0, isDragging = false;
 
         sheet.addEventListener('touchstart', (e) => {
@@ -3261,8 +2848,6 @@
       });
     }
 
-    window.addEventListener('popstate', () => { if (activeSheetId) closeAllSheets(true); });
-
     function applyThemeAndPalette(theme, palette) {
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.setAttribute('data-palette', palette);
@@ -3276,10 +2861,9 @@
       document.querySelectorAll('.swatch-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.pal === palette));
     }
 
-    /* #6. EXPORT / IMPORT USER DATA AS JSON */
     function exportUserBackup() {
       const payload = {
-        version: 11,
+        version: 15,
         exportedAt: new Date().toISOString(),
         favorites,
         podcastFavorites,
@@ -3329,7 +2913,6 @@
       reader.readAsText(file);
     }
 
-    /* PREVIEW STREAM & ADD CATALOG */
     const previewEl = document.getElementById('previewAudio');
     let previewingUrl = null;
     let selectedCustomGrad = 'grad-indigo';
@@ -3349,8 +2932,9 @@
     }
 
     function togglePreviewStream(url, btnEl = null) {
-      if (previewingUrl === url) {
-        stopPreviewAudio();
+      if (previewingUrl === url) { stopPreviewAudio(); return; }
+      if (!/^https:\/\//i.test(url)) {
+        showSnackbar('Drošības dēļ pārlūks atļauj tikai HTTPS:// straumes.', false);
         return;
       }
       stopPreviewAudio();
@@ -3373,7 +2957,7 @@
       stopPreviewAudio();
       const isPod = appMode === 'podcasts';
       document.getElementById('addSheetTitle').textContent = isPod ? 'Pievienot podkāstu' : 'Pievienot radiostaciju';
-      document.getElementById('manUrlLabel').textContent = isPod ? 'Podkāsta RSS saite (XML) *' : 'Straumes adrese (HTTPS) *';
+      document.getElementById('manUrlLabel').innerHTML = (isPod ? 'Podkāsta RSS saite (HTTPS)' : 'Straumes adrese (HTTPS)') + ' <span aria-hidden="true">*</span>';
       document.getElementById('manGenreField').style.display = isPod ? 'none' : 'flex';
       document.getElementById('manColorField').style.display = isPod ? 'none' : 'flex';
       document.getElementById('manTestBtn').style.display = isPod ? 'none' : 'inline-flex';
@@ -3424,7 +3008,7 @@
               <div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(item.collectionName)}</div>
               <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(item.artistName || 'Podkāsts')}</div>
             </div>
-            <button class="m3-tonal-btn" ${exists ? 'disabled' : ''}>${exists ? 'Pievienots' : 'Pievienot'}</button>
+            <button type="button" class="m3-tonal-btn" ${exists ? 'disabled' : ''}>${exists ? 'Pievienots' : 'Pievienot'}</button>
           `;
           if (!exists) {
             row.querySelector('button').addEventListener('click', () => {
@@ -3536,9 +3120,6 @@
       }, 1000);
     }
 
-    /* ==========================================================================
-       EVENT LISTENERS
-       ========================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
       initData();
       initBottomSheetSwipeDown();
@@ -3547,7 +3128,6 @@
 
       setTimeout(() => syncAllLatvianMirrors(true), 600);
 
-      // #3. Auto-collapse Extended FAB on downward scroll + elevate Compact Header
       let lastScrollY = window.scrollY;
       const topBar = document.getElementById('topAppBar');
       const fab = document.getElementById('addFab');
@@ -3559,8 +3139,20 @@
         lastScrollY = y;
       }, { passive: true });
 
-      document.getElementById('modeRadioBtn').addEventListener('click', () => switchMode('radio'));
-      document.getElementById('modePodcastsBtn').addEventListener('click', () => switchMode('podcasts'));
+      const radioTab = document.getElementById('modeRadioBtn');
+      const podTab = document.getElementById('modePodcastsBtn');
+      radioTab.addEventListener('click', () => switchMode('radio'));
+      podTab.addEventListener('click', () => switchMode('podcasts'));
+      [radioTab, podTab].forEach((tab) => {
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = tab === radioTab ? podTab : radioTab;
+            next.focus();
+            switchMode(next === radioTab ? 'radio' : 'podcasts');
+          }
+        });
+      });
 
       document.getElementById('refreshBtn').addEventListener('click', () => {
         if (appMode === 'radio') {
@@ -3577,7 +3169,12 @@
       });
 
       document.getElementById('timerOpenBtn').addEventListener('click', () => openSheet('timerSheet'));
-      document.getElementById('paletteToggleBtn').addEventListener('click', () => document.getElementById('paletteBar').classList.toggle('open'));
+      const palToggle = document.getElementById('paletteToggleBtn');
+      const palBar = document.getElementById('paletteBar');
+      palToggle.addEventListener('click', () => {
+        const isOpen = palBar.classList.toggle('open');
+        palToggle.setAttribute('aria-expanded', String(isOpen));
+      });
 
       document.querySelectorAll('.swatch-btn').forEach(btn => {
         btn.addEventListener('click', () => applyThemeAndPalette(document.documentElement.getAttribute('data-theme'), btn.dataset.pal));
@@ -3587,7 +3184,6 @@
         applyThemeAndPalette(t === 'dark' ? 'light' : 'dark', document.documentElement.getAttribute('data-palette'));
       });
 
-      // Export / Import Backup
       document.getElementById('exportDataBtn').addEventListener('click', exportUserBackup);
       document.getElementById('importDataBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
       document.getElementById('importFileInput').addEventListener('change', (e) => {
@@ -3603,7 +3199,12 @@
       });
       clearBtn.addEventListener('click', () => { searchInput.value = ''; searchQuery = ''; clearBtn.classList.remove('visible'); renderMainList(); });
 
-      document.getElementById('miniPlayer').addEventListener('click', (e) => { if (!e.target.closest('#miniPlayBtn')) openSheet('nowPlayingSheet'); });
+      const miniPlayer = document.getElementById('miniPlayer');
+      miniPlayer.addEventListener('click', (e) => { if (!e.target.closest('#miniPlayBtn')) openSheet('nowPlayingSheet'); });
+      miniPlayer.addEventListener('keydown', (e) => {
+        if (e.target === miniPlayer && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet('nowPlayingSheet'); }
+      });
+
       document.getElementById('miniPlayBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePlayPause(); });
       document.getElementById('npPlayBtn').addEventListener('click', togglePlayPause);
       document.getElementById('npPrevBtn').addEventListener('click', () => skipStation(-1));
@@ -3634,7 +3235,7 @@
       const volSlider = document.getElementById('volumeSlider');
       volSlider.addEventListener('input', () => {
         const val = parseFloat(volSlider.value);
-        audioEl.volume = val;
+        if (!IS_IOS) audioEl.volume = val;
         document.getElementById('volumePct').textContent = Math.round(val * 100) + '%';
       });
 
@@ -3660,7 +3261,6 @@
         }
       });
 
-      document.getElementById('sheetScrim').addEventListener('click', () => closeAllSheets());
       document.querySelectorAll('[data-close-sheet]').forEach(el => el.addEventListener('click', () => closeAllSheets()));
 
       document.querySelectorAll('#timerSheet [data-mins]').forEach(btn => {
@@ -3669,13 +3269,17 @@
 
       document.getElementById('tabOnlineBtn').addEventListener('click', () => {
         document.getElementById('tabOnlineBtn').classList.add('active');
+        document.getElementById('tabOnlineBtn').setAttribute('aria-selected', 'true');
         document.getElementById('tabManualBtn').classList.remove('active');
+        document.getElementById('tabManualBtn').setAttribute('aria-selected', 'false');
         document.getElementById('onlinePane').style.display = 'flex';
         document.getElementById('manualPane').style.display = 'none';
       });
       document.getElementById('tabManualBtn').addEventListener('click', () => {
         document.getElementById('tabManualBtn').classList.add('active');
+        document.getElementById('tabManualBtn').setAttribute('aria-selected', 'true');
         document.getElementById('tabOnlineBtn').classList.remove('active');
+        document.getElementById('tabOnlineBtn').setAttribute('aria-selected', 'false');
         document.getElementById('manualPane').style.display = 'flex';
         document.getElementById('onlinePane').style.display = 'none';
       });
@@ -3694,6 +3298,11 @@
         const url = document.getElementById('manUrl').value.trim();
         const description = document.getElementById('manDesc').value.trim();
         if (!name || !url) return;
+
+        if (!/^https:\/\//i.test(url)) {
+          showSnackbar('Drošības dēļ jāizmanto HTTPS:// adrese.', false);
+          return;
+        }
 
         if (appMode === 'podcasts') {
           const newPod = {
