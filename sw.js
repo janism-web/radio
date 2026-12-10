@@ -1,4 +1,4 @@
-const CACHE_NAME = 'internetradio-m3-flat-v15';
+const CACHE_NAME = 'internetradio-m3-flat-v16';
 const APP_SHELL = [
   './',
   './index.html',
